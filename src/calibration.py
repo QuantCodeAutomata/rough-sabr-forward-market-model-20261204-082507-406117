@@ -33,7 +33,7 @@ def price_mapped_smile(bank: NoiseBank, expiry: float, shape_v: Callable[[np.nda
 
 def match_scale(bank: NoiseBank, expiry: float, shape_v: Callable[[np.ndarray], np.ndarray], kappa: float,
                 rho: float, target_atm_iv: float, n_paths: Optional[int] = None, scale0: Optional[float] = None,
-                tol: float = config.EXP2_ALPHA_TOL, max_iter: int = 8) -> float:
+                tol: float = config.EXP2_ALPHA_TOL, max_iter: int = 15) -> float:
     """Find scale (= sqrt(v(0)) or alpha) so that the model ATM implied volatility equals ``target_atm_iv``.
 
     Fixed-point iteration scale <- scale * target / model_iv, which converges quickly because the ATM

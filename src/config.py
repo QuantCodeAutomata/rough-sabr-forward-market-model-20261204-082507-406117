@@ -27,7 +27,7 @@ EXP2_KAPPA_BOUNDS = (0.05, 6.0)   # bounds for the common kappa; not specified i
 EXP2_RHO_BOUNDS = (-0.995, 0.0)   # bounds for the node correlations rho_{0,i}; not specified in the paper
 EXP2_KAPPA_START = 1.5            # optimizer starting value of kappa; not specified in the paper
 EXP2_RHO_START = -0.5             # optimizer starting value of rho_{0,i}; not specified in the paper
-EXP2_ALPHA_TOL = 2e-4             # tolerance on the ATM implied vol when solving alpha_i, decimal; not in the paper
+EXP2_ALPHA_TOL = 1e-6             # tolerance on the ATM implied vol when solving the variance level, decimal; not in the paper
 
 # ---------------------------------------------------------------- exp_3 (Section 6.2, step 2, Tables 4-5)
 EXP3_H_VALUES = [0.5, 0.2]       # Hurst exponents of the second step (Section 6.2)
