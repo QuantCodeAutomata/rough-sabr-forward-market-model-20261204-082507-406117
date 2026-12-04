@@ -36,7 +36,7 @@ def run(full: bool = False, h_values: Optional[List[float]] = None) -> dict:
         out[h] = res
         sub = pd.DataFrame(corr[2:, 2:], index=range(2, 12), columns=range(2, 12))
         sub.to_csv(f"results/exp3_corr_H{h}.csv", float_format="%.4f")
-        np.save(f"/tmp/exp3_omega_H{h}.npy", res["omega"])
+        pd.DataFrame(res["omega"]).to_csv(f"results/exp3_omega_H{h}.csv", index=False, float_format="%.6f")
         rows = pd.DataFrame({"row": list(res["rmse_by_row"]), "rmse_pct": [100 * v for v in res["rmse_by_row"].values()]})
         rows.to_csv(f"results/exp3_row_rmse_H{h}.csv", index=False, float_format="%.4f")
         first = TABLE4_FIRST_ROW if np.isclose(h, 0.5) else TABLE5_FIRST_ROW
