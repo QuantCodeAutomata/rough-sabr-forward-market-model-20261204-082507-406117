@@ -31,6 +31,8 @@ EXP2_ALPHA_TOL = 1e-6             # tolerance on the ATM implied vol when solvin
 
 # ---------------------------------------------------------------- exp_3 (Section 6.2, step 2, Tables 4-5)
 EXP3_H_VALUES = [0.5, 0.2]       # Hurst exponents of the second step (Section 6.2)
+EXP3_ANGLE_START = 1.0           # optimizer starting value of every free angle, rad; not specified in the paper
+EXP3_ANGLE_BOUNDS = (0.0, 3.141592653589793)  # bounds of the angles, rad (Rapisarda et al. 2007 parametrization)
 EXP3_PATHS_CAL = 50_000          # paths used inside the angle optimizer (time limit; paper: 1,000,000)
 
 # ---------------------------------------------------------------- exp_4 (Section 6.3, Table 6)

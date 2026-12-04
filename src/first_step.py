@@ -14,6 +14,7 @@ fit(engine, mkt, h, x0=None, max_nfev=...) -> dict(kappa, rho_nodes, alpha, rho0
 from typing import Callable, Dict, Optional
 
 import numpy as np
+import pandas as pd
 from scipy.optimize import least_squares
 
 from src import config
@@ -99,3 +100,22 @@ def fit(engine, mkt: Dict[str, object], h: float, x0: Optional[np.ndarray] = Non
     sol = least_squares(resid, x0, bounds=(lo, hi), diff_step=1e-3, x_scale=[1.0] + [0.3] * len(config.SMILE_NODES),
                         max_nfev=max_nfev)
     return {"kappa": float(sol.x[0]), "rho_nodes": sol.x[1:].copy(), "x": sol.x.copy(), "nfev": int(sol.nfev)}
+
+
+def load_first_step(h: float, table_path: str = "results/exp2_table3.csv",
+                    nodes_path: str = "results/exp2_alpha_rho_all_nodes.csv") -> Dict[str, object]:
+    """Saved first-step result for Hurst exponent ``h``: dict(h, kappa, alpha[0..N], rho0[0..N]) (index 0/1 of alpha NaN)."""
+    table = pd.read_csv(table_path)
+    nodes = pd.read_csv(nodes_path)
+    row, nrow = table[np.isclose(table["H"], h)], nodes[np.isclose(nodes["H"], h)]
+    if row.empty or nrow.empty:
+        raise KeyError(f"no first-step result for H={h} in {table_path}")
+    n = config.N_TENORS
+    alpha = np.full(n + 1, np.nan)
+    rho0 = np.zeros(n + 1)
+    for i in range(1, n + 1):
+        rho0[i] = float(nrow[f"rho_0_{i}"].iloc[0])
+        if i >= 2:
+            alpha[i] = float(nrow[f"alpha_{i}"].iloc[0])
+    rho0[0] = 1.0
+    return {"h": h, "kappa": float(row["kappa"].iloc[0]), "alpha": alpha, "rho0": rho0}
