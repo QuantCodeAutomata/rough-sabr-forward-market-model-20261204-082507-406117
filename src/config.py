@@ -41,5 +41,6 @@ EXP4_FMM_PATHS = 200_000         # paths of the full FMM Monte Carlo (paper: 1,0
 
 # ---------------------------------------------------------------- exp_5 (Appendix B, Tables 7-10)
 EXP5_H_VALUES_STEP2 = [0.5, 0.15]  # Hurst exponents of Tables 9-10 (Appendix B)
+EXP5_MAX_NFEV = 60               # max function evaluations of the formula-based optimizers; not specified in the paper
 EXP4_PAIRS = [(1, 1), (3, 1), (5, 1), (10, 1), (1, 2), (1, 5), (1, 10), (3, 2), (3, 5), (5, 2), (5, 5)]  # (expiry, tenor) smiles of Table 1 / Table 6
 EXP4_FMM_PATHS_PAPER = 1_000_000  # paths of the FMM and mapped-model Monte Carlo (Section 6.1)
