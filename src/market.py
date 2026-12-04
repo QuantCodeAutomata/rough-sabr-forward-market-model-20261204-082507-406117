@@ -19,7 +19,7 @@ from src.curve import discount_factors_from_par, forward_term_rates, swap_quanti
 def build_market() -> Dict[str, object]:
     """Discount curve on T_j = j (j = 0..N), market smiles and the interpolated ATM surface."""
     rates = load_rate_inputs()
-    p = discount_factors_from_par(rates["par_yields"])
+    p = discount_factors_from_par({m: y + config.PAR_YIELD_SHIFT for m, y in rates["par_yields"].items()})
     smiles = load_market_smiles()
     atm_points = {}
     for key, sm in smiles.items():

@@ -17,6 +17,9 @@ N_STD_ERRBAR = 2.0            # width of the Monte Carlo error bars, standard de
 IV_FLOOR = 1e-4               # lower bound of the Black implied volatility search, decimal
 IV_CAP = 5.0                  # upper bound of the Black implied volatility search, decimal
 
+PAR_YIELD_SHIFT = 0.0         # parallel shift added to the Treasury par yields before bootstrapping, decimal; 0 = unshifted (swap curve not available)
+PAR_YIELD_SHIFT_SENSITIVITY = -0.005  # shift of the par yields in the curve-level sensitivity run of exp_2, decimal; not specified in the paper (swap curve unavailable)
+
 # ---------------------------------------------------------------- exp_1 (Section 6.1, Table 2)
 EXP1_KAPPA_BOUNDS = (0.05, 6.0)   # search bounds for kappa; not specified in the paper
 EXP1_RHO_BOUNDS = (-0.99, 0.0)    # bounds for the smile correlation rho of (23); not specified in the paper
